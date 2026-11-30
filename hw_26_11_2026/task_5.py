@@ -2,6 +2,8 @@ class BankAccount:
 
 
     def __init__(self, owner, account_number, balance):
+        if balance < 0:
+            raise ValueError("Початковий баланс не може бути від'ємним.")
         self.owner = owner
         self.account_number = account_number
         self._balance = balance
@@ -35,16 +37,15 @@ class BankAccount:
         return self._balance
 
     def transfer(self, other_account, amount):
-        if self._balance < amount:
-            print("Не можна переказати більше коштів, ніж є на Вашому рахунку.")
-        elif amount <= 0:
-            print("Сума переказу повинна бути більше нуля.")
-        elif self.account_number == other_account.account_number:
+        if self.account_number == other_account.account_number:
             print("Не можна переказати кошти на той самий рахунок.")
-        else:
-            self._balance -= amount
-            other_account.deposit(amount)
-            print(f"{amount} переведено рахунок номер {other_account.account_number}. "
+            return self._balance
+
+        old_balance = self._balance
+        self.withdraw(amount)
+        if self._balance != old_balance:
+            other_account._balance += amount
+            print(f"{amount} переведено на рахунок номер {other_account.account_number}. "
                   f"Залишок на Вашому рахунку: {self._balance}.")
         return self._balance
 
@@ -59,6 +60,8 @@ class BankAccount:
 
 class SavingsAccount(BankAccount):
     def __init__(self, owner, account_number, balance, interest_rate):
+        if interest_rate <= 0:
+            raise ValueError("Відсоткова ставка повинна бути більше нуля.")
         super().__init__(owner, account_number, balance)
         self.interest_rate = interest_rate
 
@@ -72,6 +75,8 @@ class SavingsAccount(BankAccount):
 
 class BusinessAccount(BankAccount):
     def __init__(self, owner, account_number, balance, credit_limit):
+        if credit_limit < 0:
+            raise ValueError("Кредитний ліміт не може бути від'ємним.")
         super().__init__(owner, account_number, balance)
         self.credit_limit = credit_limit
 
