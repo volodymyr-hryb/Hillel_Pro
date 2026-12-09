@@ -14,7 +14,6 @@ def main():
     print("Генеруємо масив...")
     numbers = [random.randint(-100, 1000) for _ in range(10_000_000)]
 
-    # Ділимо масив рівномірно на кількість доступних ядер
     chunk_size = len(numbers) // cores
     parts = [
         numbers[i : i + chunk_size] for i in range(0, len(numbers), chunk_size)
