@@ -31,6 +31,7 @@ async def fetch_all(urls: list):
         print(f"URL: {url}, Status: {status}")
 
 
+
 if __name__ == "__main__":
     asyncio.run(fetch_all([
         "https://httpbin.org/delay/3",

@@ -31,5 +31,6 @@ async def main():
         consumer(queue),
     )
 
+
 if __name__ == "__main__":
     asyncio.run(main())
